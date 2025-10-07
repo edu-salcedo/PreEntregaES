@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Laptop Lenovo",
+    "price": 850.00,
+    "status": true
+  },
+  {
+    "id": 2,
+    "name": "Mouse Logitech",
+    "price": 25.50,
+    "status": true
+  },
+  {
+    "id": 3,
+    "name": "Teclado Redragon",
+    "price": 45.99,
+    "status": true
+  },
+  {
+    "id": 4,
+    "name": "Monitor Samsung 24\"",
+    "price": 199.99,
+    "status": true
+  },
+  {
+    "id": 5,
+    "name": "Webcam HD",
+    "price": 59.90,
+    "status": true
+  }
+]

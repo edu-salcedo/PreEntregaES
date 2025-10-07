@@ -1,0 +1,61 @@
+package service;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import model.Product;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ProductService {
+
+    private List<Product> productList = new ArrayList<>();
+    ObjectMapper mapper = new ObjectMapper();
+
+    public ProductService(){
+     setProducts();
+    }
+    public void setProducts(){
+        try {
+            InputStream productStream = ProductService.class.getResourceAsStream("/products.json");
+            if (productStream == null) {
+                System.out.println("Archivo no encontrado");
+                return;
+            }
+            this.productList = mapper.readValue(productStream, new TypeReference<List<Product>>() {});
+
+        } catch (IOException e) {
+            System.out.println("no se pudo leer el archivo");
+            e.printStackTrace();
+        }
+    }
+
+    public boolean create(Product product){
+
+        return productList.add(product);
+    }
+
+    public List<Product> getAll(){
+       return productList;
+    }
+
+    public Product getProduct( String name){
+      for(Product product: productList){
+          if (product.getName().equalsIgnoreCase(name))return product;
+      }
+      return null;
+    }
+    public void update(Product product){
+        for(Product prod:productList){
+            if (prod.getName().equalsIgnoreCase(product.getName())){
+                prod.setName(product.getName());
+                prod.setPrice(product.getPrice());
+            }
+        }
+    }
+    public boolean delete(Product product){
+
+        return productList.removeIf(p->p.getId()==product.getId());
+    }
+}
