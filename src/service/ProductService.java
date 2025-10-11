@@ -52,7 +52,6 @@ public class ProductService {
         List<Product> findProducts = new ArrayList<>();
         for(Product product: productList){
             if (product.getName().toLowerCase().contains(name)) {
-                System.out.println("entro ");
                 findProducts.add(product);
             }
         }
