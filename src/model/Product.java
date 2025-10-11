@@ -28,10 +28,7 @@ public class Product {
 
     @Override
     public String toString() {
-        return
-                "id=" + id +
-                ", nombre='" + name + '\'' +
-                ", precio=" + price ;
+        return String.format("%-5d %-25s $%.2f", id, name, price);
     }
 
     public String getName() {

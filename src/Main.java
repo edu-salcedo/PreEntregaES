@@ -13,7 +13,7 @@ public class Main {
                     break;
                 case 2:productController.createProduct();
                     break;
-                case 3:productController.searchProduct();
+                case 3:productController.showFindProducts();
                     break;
                 case 4:productController.updateProduct();
                     break;

@@ -18,40 +18,43 @@ public class ProductView {
             System.out.println("*  6) salir             **");
             System.out.println("**************************");
             System.out.println();
-            op=sc.nextInt();
-            sc.nextLine(); //para limpiar el buffer
+            op=numberValidation("Ingrese una opción : ");
+
             if (op>6){
                 System.out.println("opción incorrecta elija otra opción");
             }
+
         }while(op>6);
         return op;
     }
 
 
-    public double ImputPrice(){
+    public double InputPrice(){
         double price;
-        while (true) {
-            System.out.print("Ingrese precio del producto : ");
-            if (sc.hasNextDouble()) {
-                price= sc.nextDouble();
-                sc.nextLine();
-                break; // rompe el ciclo
-            } else {
-                System.out.println("solo se permiten numeros.");
-                sc.next(); //  Limpia buffer
-            }
-        }
+
+        price= numberValidation("Ingrece precio de producto : ");
         return price;
     }
 
-    public String imputName(){
-        System.out.println(" Ingrese nombre del producto : ");
-        return sc.nextLine();
+    public String inputName(){
+        System.out.print("Ingrese nombre del producto : ");
+        return sc.nextLine().trim();
+    }
+    public int inputId(){
+        int id;
+        id=numberValidation("Ingrese id del producto : ");
+        return id;
     }
 
     public void showMessage(String message){
 
-        System.out.println(message);
+        System.out.print(message);
+    }
+
+    public void showFormat(){
+        System.out.println("----------------------------------------");
+        System.out.printf("%-5s %-25s %-10s%n", "ID", "Nombre", "Precio");
+        System.out.println("----------------------------------------");
     }
 
     public void pause(){
@@ -61,5 +64,26 @@ public class ProductView {
         for (int i = 0; i < 30; i++) {
             System.out.println();
         }
+    }
+
+    public int numberValidation(String message){
+        int number;
+        while (true) {
+            System.out.print(message);
+            if (sc.hasNextInt()) {
+                number = sc.nextInt();
+                sc.nextLine();
+                if(number>0){
+                    break; // rompe el ciclo
+                }
+                else {
+                    System.out.println("el numero debe ser mayor a cero");
+                }
+            } else {
+                System.out.println("solo se permiten numeros...");
+                sc.nextLine(); //  Limpia buffer
+            }
+        }
+        return number;
     }
 }

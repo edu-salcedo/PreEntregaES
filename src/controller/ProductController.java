@@ -18,10 +18,12 @@ public class ProductController {
     public int showMenu(){
         return productView.menu();
     }
+
     public  void showALLProducts(){
         allProducts= service.getAll();
+         productView.showFormat();
         if (allProducts.isEmpty()){
-            System.out.println("no hay productos" );
+           productView.showMessage("no hay productos" );
             return;
         }
         for(Product pro:allProducts){
@@ -32,39 +34,45 @@ public class ProductController {
 
     public void createProduct(){
         double price;
-        nameImput=productView.imputName();
-        price=productView.ImputPrice();
+        nameImput=productView.inputName();
+        price=productView.InputPrice();
         //el service.crear retorna un boolean
         if(service.create(new Product(nameImput,price))){
-            System.out.println("se agrego el producto");
+            productView.showMessage("se agrego el producto");
         }
         else{
-            System.out.println("no se pudo agregar el producto");
+            productView.showMessage("no se pudo agregar el producto");
         }
         productView.pause();
     }
 
-    public void showProduct(){
+    public void showFindProducts(){
+        nameImput= productView.inputName();
+        allProducts=service.findByName(nameImput);
+        productView.showFormat();
+        System.out.println( allProducts.size());
+         if(!allProducts.isEmpty()){
 
-        if(searchProduct()!=null) {
-            System.out.println("el produto es : " + product.toString());
-        }
-        else {
-            System.out.println("no se encontro el producto");
-        }
+             for (Product prod:allProducts){
+                 productView.showMessage(prod.toString());
+             }
+         }
+         else {
+             productView.showMessage("no se encontro ningun producto");
+         }
         productView.pause();
     }
 
     public void updateProduct(){
 
         if(searchProduct()!=null) {
-            System.out.println("ingrese el nuevo nombre");
+            productView.showMessage("ingrese el nuevo nombre");
             nameImput = sc.nextLine();
             product.setName(nameImput);
             service.update(product);
         }
         else {
-            System.out.println("no se encontro el producto");
+            productView.showMessage("no se encontro el producto");
         }
         productView.pause();
     }
@@ -85,8 +93,9 @@ public class ProductController {
         productView.pause();
     }
     public Product searchProduct(){
-        nameImput = productView.imputName();
-        product=service.getProduct(nameImput);
+        int id;
+        id = productView.inputId();
+        product=service.getProduct(id);
         if (product!=null)
         {
             return product;

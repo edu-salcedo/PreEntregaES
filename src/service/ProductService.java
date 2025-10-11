@@ -37,18 +37,32 @@ public class ProductService {
     }
 
     public List<Product> getAll(){
-       return productList;
+
+        return productList;
     }
 
-    public Product getProduct( String name){
+    public Product getProduct( int  id){
       for(Product product: productList){
-          if (product.getName().equalsIgnoreCase(name))return product;
+          if (product.getId()==id)return product;
       }
       return null;
     }
+
+    public List<Product> findByName(String name){
+        List<Product> findProducts = new ArrayList<>();
+        for(Product product: productList){
+            if (product.getName().toLowerCase().contains(name)) {
+                System.out.println("entro ");
+                findProducts.add(product);
+            }
+        }
+        return findProducts;
+    }
+
+
     public void update(Product product){
         for(Product prod:productList){
-            if (prod.getName().equalsIgnoreCase(product.getName())){
+            if (prod.getId()==product.getId()){
                 prod.setName(product.getName());
                 prod.setPrice(product.getPrice());
             }
