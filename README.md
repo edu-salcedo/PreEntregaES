@@ -1,6 +1,6 @@
 # 🛒 Java Console App - Product Manager
 
-Aplicación de consola en Java para gestionar productos (CRUD). Carga los datos desde un archivo JSON y permite crear, leer, actualizar y eliminar productos mediante un menú interactivo.
+Aplicación de consola en Java para gestionar productos (CRUD). Carga los datos desde un archivo JSON y permite crear, leer, actualizar y eliminar productos mediante un menú interactivo y sigue una estructura MVC (Modelo-Vista-Controlador).
 
 ---
 
