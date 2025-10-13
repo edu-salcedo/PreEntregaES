@@ -26,12 +26,13 @@ public class ProductView {
 
         }while(op>6);
         return op;
+
+
     }
 
 
     public double InputPrice(){
         double price;
-
         price= numberValidation("Ingrece precio de producto : ");
         return price;
     }
@@ -52,7 +53,7 @@ public class ProductView {
     }
 
     public void showFormat(){
-        System.out.println("----------------------------------------");
+        System.out.println("\n----------------------------------------");
         System.out.printf("%-5s %-25s %-10s%n", "ID", "Nombre", "Precio");
         System.out.println("----------------------------------------");
     }
@@ -85,5 +86,11 @@ public class ProductView {
             }
         }
         return number;
+    }
+
+    public String inputConfirmation(){
+
+        System.out.print(" \n \n para confirmar Ingrese Y : ");
+        return sc.nextLine();
     }
 }
